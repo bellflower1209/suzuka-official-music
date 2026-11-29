@@ -126,7 +126,9 @@ def render(files, activity_section):
         insert(route+'index.html','</main>','<section class="growth-section"><h2>公式動画・公開予定</h2><ul>'+body+'</ul></section>')
 
     for item in activity['scheduled']:
-        r = works[item['slug']]
+        r = works.get(item['slug'])
+        if r is None:
+            continue
         r['scheduledStreamingRelease'] = dict(status='scheduled',releaseDate=item['releaseDate'],linkcoreUrl=item['url'],
                                                timezone='Asia/Tokyo',verifiedOn=checked,officialStreamingTitle=item['title'],
                                                artworkSource=item['artwork'])
