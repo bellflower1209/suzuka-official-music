@@ -6,6 +6,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from build_official_sync_package import section
+import build_weekly_activity
+
 from build_v6_growth_preview import SITE, e, encoded, link, music_section, page
 from verify_public_release import MANIFEST, ROOT, digest, materialize, read_release, verify_private_audio
 
@@ -246,8 +248,14 @@ def main():
     actual=digest(json.dumps(hash_map,sort_keys=True,separators=(',',':')).encode())
     expected=(SOURCE/'release.sha256').read_text().strip()
     if actual!=expected:raise ValueError('Rendered output differs from approved digest: '+actual)
+    files = build_weekly_activity.render(files, activity_section)
+    hash_map = {path:digest(data) for path,data in files.items()}
+    actual = digest(json.dumps(hash_map,sort_keys=True,separators=(',',':')).encode())
+    expected = (build_weekly_activity.SOURCE / 'release.sha256').read_text().strip()
+    if actual != expected:
+        raise ValueError('Rendered weekly output differs from reviewed digest: '+actual)
     materialize(ROOT,args.output,files,args.stage)
-    print('Verified November release:',actual,len(files),'files')
+    print('Verified November release and weekly activity:',actual,len(files),'files')
 
 
 if __name__=='__main__':
