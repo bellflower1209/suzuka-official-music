@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-12",
+  "pick": "sukitte-baretemo-ii",
+  "feature": {
+    "number": "001",
+    "title": "ふたつの「いい」。",
+    "intro": "「好き」を隠さない勇気と、悪役になってもそばにいる覚悟。最後の二文字から、二曲を聴き比べる。",
+    "songs": [
+      ["sukitte-baretemo-ii", "目が合うたびに、そらしていた。今度は、少しだけ長く見つめてみよう。"],
+      ["akuyaku-de-ii", "世界中に誤解されたっていい。君が決めた道を、隣で歩くと決めたから。"]
+    ]
+  },
+  "moods": [
+    ["恋をしている", "sukitte-baretemo-ii", "prescription", "koisuru-maharaja"],
+    ["誰かに会いたい", "wasureji-no-hito", "ikusen-no-yoru-wo-koete", "anata-wo-omou-sore-dake-de"],
+    ["泣きたい夜", "ame-nochi-anata", "wakareta-michi", "still-alive"],
+    ["もう一度頑張りたい", "heal-you-again", "starlight-revolution", "mada-tetsu-wa-atsui"],
+    ["家族に感謝を伝えたい", "sedai-wo-koete-mama-e", "wasurenai-kokoro", "anata-dake-ni-okuru-happy-birthday"],
+    ["思いっきり笑いたい", "salad-chicken-baa", "ashita-yaru", "baa-lesque"],
+    ["重低音に浸りたい", "shadow-code", "break-the-veil", "ketsugetsu-no-houkou"],
+    ["異世界へ行きたい", "rinne-no-chigiri", "namaste-galaxy", "amaterasu"]
+  ],
+  "doors": {
+    "asagiri-shinobu": "ふと、故郷の声が聴きたくなったら。",
+    "asteria": "明日の自分に、少し期待したい夜に。",
+    "eclypse": "都会の夜を、低音と一緒に走りたい。",
+    "enomoto-mia": "「好き」の二文字を、送信する前に。",
+    "koga-kamishiro": "誰かの味方でいると決めた日に。",
+    "michiru": "いつもの食卓で、ありがとうを伝えたい。",
+    "nox": "胸の奥の矛盾を、今夜は解き放ちたい。",
+    "rangili": "なんでもない今日を、お祭りにしたい。",
+    "revive": "もう一度、立ち上がる力がほしい。",
+    "veilfang": "月明かりの下、白狼と九尾狐に出会う。",
+    "tetsuhige": "三味線と和太鼓で、気合いを入れたい。",
+    "leon-vail": "ギターの一音で、空気が変わる瞬間を。",
+    "baba-nova": "年齢なんて笑い飛ばして、挑戦したい。"
+  }
+}
