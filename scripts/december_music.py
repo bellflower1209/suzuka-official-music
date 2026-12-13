@@ -26,7 +26,7 @@ def store_page(files, item, work):
              'datePublished': item['date']}
     body = '<section class="sz-block"><h2>'+e(item['date'])+'　'+e(item['kind'])+' 開始</h2>'
     if item.get('artwork'):
-        graph['image'] = item['artwork']
+        graph['image'] = SITE+'/'+item['artwork']
     if 'tracks' in item:
         graph.update({'@type': 'MusicAlbum', '@id': url+'#album', 'numTracks': len(item['tracks']),
                       'albumReleaseType': 'https://schema.org/EPRelease'})
@@ -51,7 +51,7 @@ def apply(files, source):
     refs = docs['release-links']['releases']
     works = {w['slug']: w for w in cms['releases']}
     routes = [NEWS]
-    published = {x['slug'] for x in rows if 'artwork' in x or 'tracks' in x}
+    published = {x['slug'] for x in rows}
     for item in rows:
         slug, artist, name = item['slug'], item['artistSlug'], item['title']
         day, url = item['date'], item['url']
@@ -59,10 +59,6 @@ def apply(files, source):
         matches = [s for s, w in works.items() if identity(w) == identity(item)]
         if matches != ([slug] if slug in works else []):
             raise ValueError('Cross-check release identity: '+slug+' '+str(matches))
-        # A store announcement can be linked directly without creating
-        # a catalog record before its single jacket has been verified.
-        if not item.get('artwork') and 'tracks' not in item:
-            continue
         item['route'] = route
         new = slug not in works
         if new:
@@ -88,17 +84,12 @@ def apply(files, source):
         w['streamingRelease'] = stream
         if 'scheduledStreamingRelease' in w:
             w['scheduledStreamingRelease'] = stream
-        if 'artwork' in item:
-            cover = item['artwork']
-            stream['artworkSource'] = cover
-            w.update(coverImage=cover, formalJacketImage=cover, coverSource=cover,
-                     coverAlt=f'{item["artist"]}「{name}」配信ジャケット',
-                     artworkStatus='verified-public-linkcore',imageRole='official-linkcore-artwork')
-        elif 'tracks' in item:
-            w.update(coverImage='assets/cinema/enomoto-mia-768.webp',coverAlt='榎本魅愛の世界「恋の宮殿」',
-                     imageRole='world-artwork')
-        else:
-            raise ValueError('Missing single artwork: '+slug)
+        cover = item['artwork']
+        files[cover] = (source/'december'/(slug+'.webp')).read_bytes()
+        stream['artworkSource'] = item['url']
+        w.update(coverImage=cover, formalJacketImage=cover, coverSource=item['url'],
+                 coverAlt=f'{item["artist"]}「{name}」配信ジャケット',
+                 artworkStatus='verified-public-linkcore',imageRole='official-linkcore-artwork')
         if new:
             store_page(files, item, w)
         else:
@@ -205,7 +196,7 @@ def render_listings(files, data):
             if artist and artist != r['artistSlug']:
                 continue
             name = r['artist']+'「'+r['title']+'」'
-            dest = '/'+r['route'] if 'route' in r else r['spotify']
+            dest = '/'+r['route']
             items.append('<article><time datetime="'+r['date']+'">'+r['date'].replace('-','.')+'　'+e(r['kind'])+
                          '</time><h3>'+link(dest,name,cls='growth-text-link')+'</h3>'+
                          link(r['url'],'配信サービスで聴く',cls='growth-text-link')+'</article>')
@@ -260,23 +251,20 @@ def validate(files, source):
           for url, _ in edition['feature']['listen']), 'Missing featured links')
     check('ふたつの「いい」。' in features,'Missing feature archive')
     shelf = home.split('新着の音楽</h2>',1)[1].split('</section>',1)[0]
-    entries = {r['slug']: r for r in data['streams']}
-    expected = [('/releases/'+slug+'/' if 'artwork' in entries[slug] else entries[slug]['url'])
-                for slug in edition['newMusic']]
+    expected = ['/releases/'+slug+'/' for slug in edition['newMusic']]
     check(re.findall('class="sz-track" href="([^"]+)"',shelf)==expected, 'New music order')
     check('/'+NEWS in home and '/'+NEWS in files['news/index.html'].decode(),'News card')
     for item in data['streams']:
         slug, artist = item['slug'], item['artistSlug']
         matches = [w for w in catalog['releases'] if identity(w)==identity(item)]
-        if 'artwork' not in item and 'tracks' not in item:
-            check(not matches and item['url'] in home, 'Check store notice '+slug)
-            continue
+        check(files[item['artwork']][8:12] == b'WEBP', 'Missing jacket '+slug)
         check(len(matches)==1 and matches[0]['status']=='published', 'Duplicate or missing '+slug)
         r = matches[0]
         world = files['worlds/'+artist+'/index.html'].decode()
         grid = re.search('<section [^>]*id="music".*?</section>',world,re.S)[0]
         check(grid.count('data-release-id="'+slug+'"')==1, 'World card '+slug)
         detail = files[r['releaseUrl']+'index.html'].decode()
+        check('/'+item['artwork'] in detail, 'Missing jacket image '+slug)
         check(item['url'] in detail.split('class="sz-record"',1)[1].split('</section>',1)[0], 'Missing CTA '+slug)
         check('シングル配信 予定' not in detail, 'Stale streaming date '+slug)
         for path in (NEWS,'discography/','schedule/','worlds/'+artist+'/','artists/'+artist+'/'):

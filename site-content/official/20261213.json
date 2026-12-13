@@ -11,7 +11,9 @@
       "date": "2026-12-11",
       "status": "published",
       "url": "https://linkco.re/F3VbYumY",
-      "spotify": "https://open.spotify.com/album/0NFotgAbMSV33IAl1BhMKy"
+      "spotify": "https://open.spotify.com/album/0NFotgAbMSV33IAl1BhMKy",
+      "artwork": "images/december-2026/ai-ni-kite-ne.webp",
+      "tuneCoreReleaseId": "2088066"
     },
     {
       "slug": "see-you-again",
@@ -22,7 +24,9 @@
       "date": "2026-12-10",
       "status": "published",
       "url": "https://linkco.re/pDXR28PP",
-      "spotify": "https://open.spotify.com/album/5jFoyaBdhjYsMF6gxYzcOb"
+      "spotify": "https://open.spotify.com/album/5jFoyaBdhjYsMF6gxYzcOb",
+      "artwork": "images/december-2026/see-you-again.webp",
+      "tuneCoreReleaseId": "2082978"
     },
     {
       "slug": "koi-no-sono-saki-e-ep",
@@ -42,7 +46,9 @@
         "恋の、その先へ。"
       ],
       "apple": "https://music.apple.com/jp/album/beyond-falling-in-love-ep/6843361370",
-      "spotify": "https://open.spotify.com/album/7y72FAeyn26CZJxAdauQxL"
+      "spotify": "https://open.spotify.com/album/7y72FAeyn26CZJxAdauQxL",
+      "artwork": "images/december-2026/koi-no-sono-saki-e-ep.webp",
+      "tuneCoreReleaseId": "2093082"
     },
     {
       "slug": "hontou-no-kotoba",
@@ -52,10 +58,11 @@
       "kind": "シングル配信",
       "status": "published",
       "url": "https://linkco.re/n5FF357g",
-      "artwork": "https://www.tunecore.co.jp/s3pna/tcj-image-production/u598729/r2062552/itd2062552.png",
+      "artwork": "images/december-2026/hontou-no-kotoba.webp",
       "date": "2026-12-09",
       "apple": "https://music.apple.com/jp/album/true-words-single/6835845839",
-      "spotify": "https://open.spotify.com/album/7qrj677qIoLLMkOWdNhGT5"
+      "spotify": "https://open.spotify.com/album/7qrj677qIoLLMkOWdNhGT5",
+      "tuneCoreReleaseId": "2062552"
     },
     {
       "slug": "ai-demo-wakaranai",
@@ -65,9 +72,10 @@
       "kind": "シングル配信",
       "status": "published",
       "url": "https://linkco.re/QX2ePYFh",
-      "artwork": "https://www.tunecore.co.jp/s3pna/tcj-image-production/u598729/r2071384/itd2071384.png",
+      "artwork": "images/december-2026/ai-demo-wakaranai.webp",
       "date": "2026-12-05",
-      "spotify": "https://open.spotify.com/album/2cBnWQaTikLvnQvShIWtwx"
+      "spotify": "https://open.spotify.com/album/2cBnWQaTikLvnQvShIWtwx",
+      "tuneCoreReleaseId": "2071384"
     },
     {
       "slug": "donna-kimi-mo-aishiteru",
@@ -77,9 +85,10 @@
       "kind": "シングル配信",
       "status": "published",
       "url": "https://linkco.re/ZEC7bpuH",
-      "artwork": "https://www.tunecore.co.jp/s3pna/tcj-image-production/u598729/r2082701/itd2082701.png",
+      "artwork": "images/december-2026/donna-kimi-mo-aishiteru.webp",
       "date": "2026-12-01",
-      "spotify": "https://open.spotify.com/album/6ftJB7Ghri8dWSU1KQsoi1"
+      "spotify": "https://open.spotify.com/album/6ftJB7Ghri8dWSU1KQsoi1",
+      "tuneCoreReleaseId": "2082701"
     },
     {
       "slug": "hajimemashite-kiseki",
@@ -89,9 +98,10 @@
       "kind": "シングル配信",
       "status": "published",
       "url": "https://linkco.re/enCUSfn7",
-      "artwork": "https://www.tunecore.co.jp/s3pna/tcj-image-production/u598729/r2081767/itd2081767.png",
+      "artwork": "images/december-2026/hajimemashite-kiseki.webp",
       "date": "2026-12-01",
-      "spotify": "https://open.spotify.com/album/3IYwssRQOFt1Sib9PK90ka"
+      "spotify": "https://open.spotify.com/album/3IYwssRQOFt1Sib9PK90ka",
+      "tuneCoreReleaseId": "2081767"
     }
   ],
   "scheduled": [

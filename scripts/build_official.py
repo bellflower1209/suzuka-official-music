@@ -167,7 +167,7 @@ def home(text, data, works, edition, worlds, actions, weekly):
         i, j = cards.index('<p>', start_card), cards.index('</p>', start_card)
         cards = cards[:i+3] + esc(caption) + cards[j:]
     cards = cards.replace('すべての世界へ、ここから。', anchor('#explore', '扉を一つずつ巡る　↓'))
-    new = section('新着の音楽', 'NEW MUSIC', shelf(weekly)
+    new = section('新着の音楽', 'NEW MUSIC', shelf(song(w, label) for w, label in weekly)
                   + next_event(data, edition['date'])
                   + '<div class="sz-links">' + links([('/releases/', '全作品を聴く →'),
                     ('/schedule/', '公開スケジュール →')]) + '</div>')
@@ -310,16 +310,7 @@ def render(files):
     recent = {}
     for stamp, slug, kind in sorted(events, reverse=True):
         recent.setdefault(slug, (works[slug], stamp[:10].replace('-', '.') + '　' + kind))
-    announcements = {r['slug']:r for r in json.loads(files['assets/data/official-activity-20261213.json'])['streams']}
-    weekly = []
-    for slug in edition['newMusic']:
-        if slug in recent:
-            weekly.append(song(*recent[slug]))
-        else:
-            r = announcements[slug]
-            weekly.append(f'<a class="sz-track" href="{esc(r["url"])}"><span style="grid-column:1/-1">'
-                          f'<small>{r["date"].replace("-", ".")}　配信</small><strong>{esc(r["title"])}</strong>'
-                          f'<span>{esc(r["artist"])}</span><em>配信サービスで聴く ↗</em></span></a>')
+    weekly = [recent[slug] for slug in edition['newMusic']]
     actions = {slug: list(destinations(work, videos)) for slug, work in works.items()}
     rooms = {}
     for slug, world in worlds.items():
