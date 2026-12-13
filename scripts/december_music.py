@@ -141,6 +141,7 @@ def apply(files, source):
         obj['updatedAt'] = STAMP
         files[DATA+key+'.json'] = encoded(obj)
     files[DATA+'official-activity-20261213.json'] = encoded(data)
+    update_grids(files, rows, works)
     render_listings(files, data)
     # Register only canonical pages through the same discovery step as the November edition.
     sitemap = files['sitemap.xml'].decode()
@@ -156,6 +157,43 @@ def apply(files, source):
     feed.insert(list(feed).index(feed.find(ns+'entry')),entry)
     ET.register_namespace('',ns[1:-1])
     files['feed.xml'] = ET.tostring(feed,encoding='utf-8',xml_declaration=True)
+
+
+def update_grids(files, rows, works):
+    """Use one card per work and retain the previous selections after the new ones."""
+    def card(item):
+        r = works[item['slug']]
+        image = r['coverImage']
+        if not image.startswith('https://'):
+            image = '/'+image
+        route = '/'+r['releaseUrl']
+        return (f'<article class="growth-card" data-release-id="{r["slug"]}" data-source-section="growth_music">'
+                f'<a class="growth-cover" href="{route}"><img src="{e(image)}" alt="{e(r["coverAlt"])}" '
+                'width="480" height="480" loading="lazy" decoding="async"></a><div class="growth-card-copy">'
+                f'<p class="growth-kicker">{e(item["kind"])} · <time datetime="{item["date"]}">{item["date"]}</time></p>'
+                f'<h3><a href="{route}">{e(r["title"])}</a></h3><p>{e(r["artist"])}</p><div class="growth-actions">'
+                +link(item['url'],'配信サービスで聴く',action='streaming',slug=r['slug'],artist=r['artistSlug'],service='linkcore')
+                +link(route,'作品ページ',cls='growth-text-link')+'</div></div></article>')
+
+    for artist in ('enomoto-mia','michiru',None):
+        key = 'worlds/'+artist+'/index.html' if artist else 'index.html'
+        name = 'music' if artist else 'listen'
+        items = [r for r in rows if 'route' in r and (not artist or r['artistSlug']==artist)]
+        def change(match):
+            section = match[0]
+            for r in items:
+                section = re.sub('<article [^>]*data-release-id="'+r['slug']+'".*?</article>', '',section,flags=re.S)
+            grid = '<div class="growth-grid">'
+            if grid not in section:
+                raise ValueError('Missing grid '+key)
+            section = section.replace(grid,grid+''.join(card(r) for r in items),1)
+            count = section.count('data-release-id="')
+            return re.sub(r'\d+ WORKS',str(count)+' WORKS',section)
+        pattern = '<section [^>]*id="'+name+'".*?</section>'
+        text, n = re.subn(pattern,change,files[key].decode(),count=1,flags=re.S)
+        if n!=1:
+            raise ValueError('Missing music section '+key)
+        files[key] = text.encode()
 
 
 def render_listings(files, data):
@@ -235,6 +273,9 @@ def validate(files, source):
             continue
         check(len(matches)==1 and matches[0]['status']=='published', 'Duplicate or missing '+slug)
         r = matches[0]
+        world = files['worlds/'+artist+'/index.html'].decode()
+        grid = re.search('<section [^>]*id="music".*?</section>',world,re.S)[0]
+        check(grid.count('data-release-id="'+slug+'"')==1, 'World card '+slug)
         detail = files[r['releaseUrl']+'index.html'].decode()
         check(item['url'] in detail.split('class="sz-record"',1)[1].split('</section>',1)[0], 'Missing CTA '+slug)
         check('シングル配信 予定' not in detail, 'Stale streaming date '+slug)
