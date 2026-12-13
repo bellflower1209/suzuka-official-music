@@ -1,24 +1,84 @@
 {
-  "date": "2026-12-12",
-  "pick": "sukitte-baretemo-ii",
+  "date": "2026-12-13",
+  "pick": "wasureji-no-hito",
   "feature": {
-    "number": "001",
-    "title": "ふたつの「いい」。",
-    "intro": "「好き」を隠さない勇気と、悪役になってもそばにいる覚悟。最後の二文字から、二曲を聴き比べる。",
+    "number": "002",
+    "title": "忘れても、また君に。",
+    "intro": "一緒に過ごした日々を、ひとつずつ忘れてしまったら。それでも、隣にいる人のぬくもりを覚えていられるだろうか。",
     "songs": [
-      ["sukitte-baretemo-ii", "目が合うたびに、そらしていた。今度は、少しだけ長く見つめてみよう。"],
-      ["akuyaku-de-ii", "世界中に誤解されたっていい。君が決めた道を、隣で歩くと決めたから。"]
+      [
+        "wasureji-no-hito",
+        "朝霧しのぶの『忘れじの人』は、記憶が薄れても心に残る夫婦の愛を歌います。"
+      ],
+      [
+        "ikusen-no-yoru-wo-koete",
+        "そして、もう一曲。NOXの『幾千の夜を越えて』は、何度生まれ変わっても、また君に恋をするという想いを描きます。"
+      ]
+    ],
+    "outro": [
+      "過ごしてきた時間を抱きしめる歌と、これから先の時間にも君を探す歌。",
+      "あなたは今、誰の顔を思い浮かべましたか。"
+    ],
+    "listen": [
+      [
+        "https://www.youtube.com/watch?v=tbysXktPNk4",
+        "今週の一曲　忘れじの人｜公式MV ↗"
+      ],
+      [
+        "https://www.youtube.com/watch?v=Ks7iYvDmS-M",
+        "次に聴く一曲　幾千の夜を越えて｜公式音源 ↗"
+      ]
     ]
   },
   "moods": [
-    ["恋をしている", "sukitte-baretemo-ii", "prescription", "koisuru-maharaja"],
-    ["誰かに会いたい", "wasureji-no-hito", "ikusen-no-yoru-wo-koete", "anata-wo-omou-sore-dake-de"],
-    ["泣きたい夜", "ame-nochi-anata", "wakareta-michi", "still-alive"],
-    ["もう一度頑張りたい", "heal-you-again", "starlight-revolution", "mada-tetsu-wa-atsui"],
-    ["家族に感謝を伝えたい", "sedai-wo-koete-mama-e", "wasurenai-kokoro", "anata-dake-ni-okuru-happy-birthday"],
-    ["思いっきり笑いたい", "salad-chicken-baa", "ashita-yaru", "baa-lesque"],
-    ["重低音に浸りたい", "shadow-code", "break-the-veil", "ketsugetsu-no-houkou"],
-    ["異世界へ行きたい", "rinne-no-chigiri", "namaste-galaxy", "amaterasu"]
+    [
+      "恋をしている",
+      "sukitte-baretemo-ii",
+      "prescription",
+      "koisuru-maharaja"
+    ],
+    [
+      "誰かに会いたい",
+      "wasureji-no-hito",
+      "ikusen-no-yoru-wo-koete",
+      "anata-wo-omou-sore-dake-de"
+    ],
+    [
+      "泣きたい夜",
+      "ame-nochi-anata",
+      "wakareta-michi",
+      "still-alive"
+    ],
+    [
+      "もう一度頑張りたい",
+      "heal-you-again",
+      "starlight-revolution",
+      "mada-tetsu-wa-atsui"
+    ],
+    [
+      "家族に感謝を伝えたい",
+      "sedai-wo-koete-mama-e",
+      "wasurenai-kokoro",
+      "anata-dake-ni-okuru-happy-birthday"
+    ],
+    [
+      "思いっきり笑いたい",
+      "salad-chicken-baa",
+      "ashita-yaru",
+      "baa-lesque"
+    ],
+    [
+      "重低音に浸りたい",
+      "shadow-code",
+      "break-the-veil",
+      "ketsugetsu-no-houkou"
+    ],
+    [
+      "異世界へ行きたい",
+      "rinne-no-chigiri",
+      "namaste-galaxy",
+      "amaterasu"
+    ]
   ],
   "doors": {
     "asagiri-shinobu": "ふと、故郷の声が聴きたくなったら。",
@@ -34,5 +94,27 @@
     "tetsuhige": "三味線と和太鼓で、気合いを入れたい。",
     "leon-vail": "ギターの一音で、空気が変わる瞬間を。",
     "baba-nova": "年齢なんて笑い飛ばして、挑戦したい。"
-  }
+  },
+  "archive": [
+    {
+      "number": "001",
+      "title": "ふたつの「いい」。",
+      "intro": "「好き」を隠さない勇気と、悪役になってもそばにいる覚悟。最後の二文字から、二曲を聴き比べる。",
+      "songs": [
+        [
+          "sukitte-baretemo-ii",
+          "目が合うたびに、そらしていた。今度は、少しだけ長く見つめてみよう。"
+        ],
+        [
+          "akuyaku-de-ii",
+          "世界中に誤解されたっていい。君が決めた道を、隣で歩くと決めたから。"
+        ]
+      ]
+    }
+  ],
+  "newMusic": [
+    "ai-ni-kite-ne",
+    "see-you-again",
+    "hontou-no-kotoba"
+  ]
 }

@@ -1,6 +1,7 @@
 """Present the approved thirteen-worlds edition over the verified weekly catalog."""
 import json
 import re
+import december_music
 from datetime import datetime, timedelta, timezone
 from html import escape as esc
 from urllib.parse import urlsplit
@@ -106,7 +107,8 @@ def feature(edition, works, worlds):
         songs.append(song(work, name, copy))
     return section(feature['title'], 'SPECIAL FEATURE   /   ' + feature['number'],
                    '<p>' + esc(feature['intro']) + '</p>' + shelf(songs)
-                   + '<div class="sz-links">' + links(STORIES) + '</div>', 'sz-feature')
+                   + ''.join('<p>' + esc(line) + '</p>' for line in feature.get('outro', []))
+                   + '<div class="sz-links">' + links(feature.get('listen', STORIES)) + '</div>', 'sz-feature')
 
 
 def moods(edition, works, compact=False):
@@ -140,7 +142,7 @@ def next_event(catalog, date):
 
 def home(text, data, works, edition, worlds, actions, weekly):
     pick = works[edition['pick']]
-    primary = actions[pick['slug']][0][0]
+    primary = edition['feature']['listen'][0][0]
     if not primary.startswith('https://') or '/shorts/' in primary:
         raise ValueError('Pick requires a playable full-length destination')
     hero = ('<div class="hero-copy sz-lead"><p class="sz-over">SUZUKA　 /　 CINEMATIC UNIVERSE</p>'
@@ -165,7 +167,7 @@ def home(text, data, works, edition, worlds, actions, weekly):
         i, j = cards.index('<p>', start_card), cards.index('</p>', start_card)
         cards = cards[:i+3] + esc(caption) + cards[j:]
     cards = cards.replace('すべての世界へ、ここから。', anchor('#explore', '扉を一つずつ巡る　↓'))
-    new = section('新着の音楽', 'NEW MUSIC', shelf(song(w, label) for w, label in weekly)
+    new = section('新着の音楽', 'NEW MUSIC', shelf(weekly)
                   + next_event(data, edition['date'])
                   + '<div class="sz-links">' + links([('/releases/', '全作品を聴く →'),
                     ('/schedule/', '公開スケジュール →')]) + '</div>')
@@ -285,6 +287,7 @@ def enhance_search(script):
 
 def render(files):
     edition = json.loads((SOURCE / 'edition.json').read_text())
+    december_music.apply(files, SOURCE)
     data = json.loads(files['assets/data/releases-catalog.json'])
     works = {w['slug']: w for w in sorted(data['releases'], key=lambda w: w['releaseDate'], reverse=True)
              if w['status'] == 'published'}
@@ -307,7 +310,16 @@ def render(files):
     recent = {}
     for stamp, slug, kind in sorted(events, reverse=True):
         recent.setdefault(slug, (works[slug], stamp[:10].replace('-', '.') + '　' + kind))
-    weekly = list(recent.values())[:3]
+    announcements = {r['slug']:r for r in json.loads(files['assets/data/official-activity-20261213.json'])['streams']}
+    weekly = []
+    for slug in edition['newMusic']:
+        if slug in recent:
+            weekly.append(song(*recent[slug]))
+        else:
+            r = announcements[slug]
+            weekly.append(f'<a class="sz-track" href="{esc(r["url"])}"><span style="grid-column:1/-1">'
+                          f'<small>{r["date"].replace("-", ".")}　配信</small><strong>{esc(r["title"])}</strong>'
+                          f'<span>{esc(r["artist"])}</span><em>配信サービスで聴く ↗</em></span></a>')
     actions = {slug: list(destinations(work, videos)) for slug, work in works.items()}
     rooms = {}
     for slug, world in worlds.items():
@@ -367,7 +379,8 @@ def render(files):
             text = world_page(text, worlds[slug], rooms[slug], actions)
         elif route == 'features/index.html':
             marker = '<section class="explorer-hero">'
-            text = once(text, marker, feature(edition, works, worlds) + moods(edition, works) + marker)
+            archive = ''.join(feature({'feature': past}, works, worlds) for past in edition['archive'])
+            text = once(text, marker, feature(edition, works, worlds) + moods(edition, works) + archive + marker)
         elif route == 'search/index.html':
             text = once(text, '<h1>SEARCH</h1>', '<h1>音楽を探す</h1><div class="sz-links">' + links(MUSIC[1:]) + '</div>')
             text = text.replace('曲名・キーワード（AI補完）', '曲名・アーティスト・歌詞の一節')
@@ -403,6 +416,7 @@ def render(files):
             text = text.replace('</header>', '</header><div class="sz-links">' + links([
                 (news[1] if news else '/releases/', '新着情報'), ('/schedule/', '公開スケジュール →')]) + '</div>', 1)
         files[route] = text.encode()
+    december_music.validate(files, SOURCE)
     manifest['officialEdition'] = {'date':edition['date'], 'pick':edition['pick'], 'works':len(works)}
     manifest['files'] = {k:digest(v) for k,v in sorted(files.items()) if k != MANIFEST}
     files[MANIFEST] = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
