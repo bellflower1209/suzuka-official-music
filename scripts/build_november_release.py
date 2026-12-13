@@ -240,11 +240,8 @@ def build():
     return files
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output',required=True,type=Path)
-    p.add_argument('--stage',type=Path)
-    args=p.parse_args()
+def checked_candidate():
+    """Render and validate without approving, writing files or staging a release."""
     files=build()
     hash_map={path:digest(data) for path,data in files.items()}
     actual=digest(json.dumps(hash_map,sort_keys=True,separators=(',',':')).encode())
@@ -260,6 +257,15 @@ def main():
     check_official.check(files)
     hash_map = {path: digest(data) for path, data in files.items()}
     actual = digest(json.dumps(hash_map, sort_keys=True, separators=(',', ':')).encode())
+    return files, actual
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output',required=True,type=Path)
+    p.add_argument('--stage',type=Path)
+    args=p.parse_args()
+    files, actual = checked_candidate()
     expected = (build_official.SOURCE / 'release.sha256').read_text().strip()
     if actual != expected:
         raise ValueError('Review the official edition output before publishing: ' + actual)
