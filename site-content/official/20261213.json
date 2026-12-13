@@ -1,0 +1,127 @@
+{
+  "verifiedOn": "2026-12-13",
+  "videos": [],
+  "streams": [
+    {
+      "slug": "ai-ni-kite-ne",
+      "title": "愛に来てね♡",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "シングル配信",
+      "date": "2026-12-11",
+      "status": "published",
+      "url": "https://linkco.re/F3VbYumY",
+      "spotify": "https://open.spotify.com/album/0NFotgAbMSV33IAl1BhMKy",
+      "artwork": "images/december-2026/ai-ni-kite-ne.webp",
+      "tuneCoreReleaseId": "2088066"
+    },
+    {
+      "slug": "see-you-again",
+      "title": "see you again",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "シングル配信",
+      "date": "2026-12-10",
+      "status": "published",
+      "url": "https://linkco.re/pDXR28PP",
+      "spotify": "https://open.spotify.com/album/5jFoyaBdhjYsMF6gxYzcOb",
+      "artwork": "images/december-2026/see-you-again.webp",
+      "tuneCoreReleaseId": "2082978"
+    },
+    {
+      "slug": "koi-no-sono-saki-e-ep",
+      "title": "恋の、その先へ",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "EP・全6曲",
+      "date": "2026-12-09",
+      "status": "published",
+      "url": "https://linkco.re/v5DH60VF?lang=ja",
+      "tracks": [
+        "処方箋",
+        "ぎゅ〜丼",
+        "本当の言葉",
+        "see you again",
+        "愛に来てね♡",
+        "恋の、その先へ。"
+      ],
+      "apple": "https://music.apple.com/jp/album/beyond-falling-in-love-ep/6843361370",
+      "spotify": "https://open.spotify.com/album/7y72FAeyn26CZJxAdauQxL",
+      "artwork": "images/december-2026/koi-no-sono-saki-e-ep.webp",
+      "tuneCoreReleaseId": "2093082"
+    },
+    {
+      "slug": "hontou-no-kotoba",
+      "title": "本当の言葉",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "シングル配信",
+      "status": "published",
+      "url": "https://linkco.re/n5FF357g",
+      "artwork": "images/december-2026/hontou-no-kotoba.webp",
+      "date": "2026-12-09",
+      "apple": "https://music.apple.com/jp/album/true-words-single/6835845839",
+      "spotify": "https://open.spotify.com/album/7qrj677qIoLLMkOWdNhGT5",
+      "tuneCoreReleaseId": "2062552"
+    },
+    {
+      "slug": "ai-demo-wakaranai",
+      "title": "AIでもわからない",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "シングル配信",
+      "status": "published",
+      "url": "https://linkco.re/QX2ePYFh",
+      "artwork": "images/december-2026/ai-demo-wakaranai.webp",
+      "date": "2026-12-05",
+      "spotify": "https://open.spotify.com/album/2cBnWQaTikLvnQvShIWtwx",
+      "tuneCoreReleaseId": "2071384"
+    },
+    {
+      "slug": "donna-kimi-mo-aishiteru",
+      "title": "どんな君も、愛してる♡",
+      "artist": "妃みちる",
+      "artistSlug": "michiru",
+      "kind": "シングル配信",
+      "status": "published",
+      "url": "https://linkco.re/ZEC7bpuH",
+      "artwork": "images/december-2026/donna-kimi-mo-aishiteru.webp",
+      "date": "2026-12-01",
+      "spotify": "https://open.spotify.com/album/6ftJB7Ghri8dWSU1KQsoi1",
+      "tuneCoreReleaseId": "2082701"
+    },
+    {
+      "slug": "hajimemashite-kiseki",
+      "title": "はじめまして、奇跡",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "シングル配信",
+      "status": "published",
+      "url": "https://linkco.re/enCUSfn7",
+      "artwork": "images/december-2026/hajimemashite-kiseki.webp",
+      "date": "2026-12-01",
+      "spotify": "https://open.spotify.com/album/3IYwssRQOFt1Sib9PK90ka",
+      "tuneCoreReleaseId": "2081767"
+    }
+  ],
+  "scheduled": [
+    {
+      "slug": "perfume",
+      "title": "perfume",
+      "artist": "榎本魅愛",
+      "artistSlug": "enomoto-mia",
+      "kind": "シングル配信",
+      "releaseDate": "2026-12-21",
+      "status": "scheduled",
+      "url": "https://linkco.re/vDax2m94?lang=ja"
+    }
+  ],
+  "news": {
+    "title": "榎本魅愛・妃みちる、12月の新作配信情報",
+    "paragraphs": [
+      "榎本魅愛の『本当の言葉』『see you again』『愛に来てね♡』をはじめ、12月の新作がSpotifyで配信中です。",
+      "12月9日には全6曲を収録したEP『恋の、その先へ』もリリース。妃みちるの『どんな君も、愛してる♡』もお楽しみいただけます。",
+      "12月21日には、榎本魅愛の新曲『perfume』の配信を予定しています。"
+    ]
+  }
+}
