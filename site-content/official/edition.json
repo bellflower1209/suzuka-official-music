@@ -1,32 +1,31 @@
 {
-  "date": "2026-12-13",
-  "pick": "wasureji-no-hito",
+  "date": "2026-12-20",
+  "pick": "ossanta-claus",
   "feature": {
-    "number": "002",
-    "title": "忘れても、また君に。",
-    "intro": "一緒に過ごした日々を、ひとつずつ忘れてしまったら。それでも、隣にいる人のぬくもりを覚えていられるだろうか。",
+    "number": "003",
+    "title": "聖夜に、頑張ったあなたへ。",
+    "intro": "クリスマスに必要なのは、豪華なプレゼントだけじゃない。",
     "songs": [
       [
-        "wasureji-no-hito",
-        "朝霧しのぶの『忘れじの人』は、記憶が薄れても心に残る夫婦の愛を歌います。"
+        "ossanta-claus",
+        "鉄髭の『おっさんたクロース』で思いっきり笑ったら、"
       ],
       [
-        "ikusen-no-yoru-wo-koete",
-        "そして、もう一曲。NOXの『幾千の夜を越えて』は、何度生まれ変わっても、また君に恋をするという想いを描きます。"
+        "merry-merry-good-job",
+        "妃みちるの『Merry Merry good job』へ。"
       ]
     ],
     "outro": [
-      "過ごしてきた時間を抱きしめる歌と、これから先の時間にも君を探す歌。",
-      "あなたは今、誰の顔を思い浮かべましたか。"
+      "誰かのために頑張ってきたあなたにも、今夜くらいは、ご褒美を。"
     ],
     "listen": [
       [
-        "https://www.youtube.com/watch?v=tbysXktPNk4",
-        "今週の一曲　忘れじの人｜公式MV ↗"
+        "https://www.youtube.com/watch?v=dGKmYDFVOtc",
+        "今週の一曲　おっさんたクロース｜公式音源 ↗"
       ],
       [
-        "https://www.youtube.com/watch?v=Ks7iYvDmS-M",
-        "次に聴く一曲　幾千の夜を越えて｜公式音源 ↗"
+        "https://linkco.re/t7G2H7he?lang=ja",
+        "次に聴く一曲　Merry Merry good job｜配信サービス ↗"
       ]
     ]
   },
@@ -65,7 +64,8 @@
       "思いっきり笑いたい",
       "salad-chicken-baa",
       "ashita-yaru",
-      "baa-lesque"
+      "baa-lesque",
+      "ossanta-claus"
     ],
     [
       "重低音に浸りたい",
@@ -78,6 +78,10 @@
       "rinne-no-chigiri",
       "namaste-galaxy",
       "amaterasu"
+    ],
+    [
+      "自分をねぎらいたい夜",
+      "merry-merry-good-job"
     ]
   ],
   "doors": {
@@ -97,6 +101,35 @@
   },
   "archive": [
     {
+      "number": "002",
+      "title": "忘れても、また君に。",
+      "intro": "一緒に過ごした日々を、ひとつずつ忘れてしまったら。それでも、隣にいる人のぬくもりを覚えていられるだろうか。",
+      "songs": [
+        [
+          "wasureji-no-hito",
+          "朝霧しのぶの『忘れじの人』は、記憶が薄れても心に残る夫婦の愛を歌います。"
+        ],
+        [
+          "ikusen-no-yoru-wo-koete",
+          "そして、もう一曲。NOXの『幾千の夜を越えて』は、何度生まれ変わっても、また君に恋をするという想いを描きます。"
+        ]
+      ],
+      "outro": [
+        "過ごしてきた時間を抱きしめる歌と、これから先の時間にも君を探す歌。",
+        "あなたは今、誰の顔を思い浮かべましたか。"
+      ],
+      "listen": [
+        [
+          "https://www.youtube.com/watch?v=tbysXktPNk4",
+          "今週の一曲　忘れじの人｜公式MV ↗"
+        ],
+        [
+          "https://www.youtube.com/watch?v=Ks7iYvDmS-M",
+          "次に聴く一曲　幾千の夜を越えて｜公式音源 ↗"
+        ]
+      ]
+    },
+    {
       "number": "001",
       "title": "ふたつの「いい」。",
       "intro": "「好き」を隠さない勇気と、悪役になってもそばにいる覚悟。最後の二文字から、二曲を聴き比べる。",
@@ -113,8 +146,8 @@
     }
   ],
   "newMusic": [
-    "ai-ni-kite-ne",
-    "see-you-again",
-    "hontou-no-kotoba"
+    "ano-hi-no-watashi",
+    "merry-merry-good-job",
+    "ossanta-claus"
   ]
 }
