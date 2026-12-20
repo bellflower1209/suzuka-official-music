@@ -3,6 +3,7 @@ import json
 import re
 import december_music
 import december20_music
+import december20_photobook
 from datetime import datetime, timedelta, timezone
 from html import escape as esc
 from urllib.parse import urlsplit
@@ -290,6 +291,7 @@ def render(files):
     edition = json.loads((SOURCE / 'edition.json').read_text())
     december_music.apply(files, SOURCE)
     december20_music.apply(files, SOURCE)
+    december20_photobook.apply(files, SOURCE)
     data = json.loads(files['assets/data/releases-catalog.json'])
     works = {w['slug']: w for w in sorted(data['releases'], key=lambda w: w['releaseDate'], reverse=True)
              if w['status'] == 'published'}
@@ -411,6 +413,7 @@ def render(files):
         files[route] = text.encode()
     december_music.validate(files, SOURCE)
     december20_music.validate(files, SOURCE)
+    december20_photobook.validate(files, SOURCE)
     manifest['officialEdition'] = {'date':edition['date'], 'pick':edition['pick'], 'works':len(works)}
     manifest['files'] = {k:digest(v) for k,v in sorted(files.items()) if k != MANIFEST}
     files[MANIFEST] = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()

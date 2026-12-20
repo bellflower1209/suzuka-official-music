@@ -1,0 +1,22 @@
+{
+  "id": "enomoto-mia-kyou-no-mia-wa-hikoukai",
+  "slug": "enomoto-mia-kyou-no-mia-wa-hikoukai",
+  "title": "きょうの魅愛は非公開。｜榎本魅愛 デジタル写真集",
+  "artistSlug": "enomoto-mia",
+  "coverImage": "https://assets.st-note.com/production/uploads/images/349218580/rectangle_large_type_2_352415076acb51f70413795d88556b9d.jpeg?width=1240",
+  "coverAlt": "『きょうの魅愛は非公開。』公式noteの公開見出し画像",
+  "coverWidth": 1240,
+  "coverHeight": 648,
+  "noteUrl": "https://note.com/1209bellflower/n/nf6526c05c53c",
+  "publishedAt": "2026-12-14T20:00:00+09:00",
+  "status": "published",
+  "description": "榎本魅愛のオフの日を描いた、AIを活用した架空のデジタル写真集。",
+  "relatedReleaseSlugs": [],
+  "featured": true,
+  "isPaid": true,
+  "priceLabel": "¥300",
+  "contentType": "Digital Photo Book",
+  "sourceVerifiedAt": "2026-12-20T11:33:00+09:00",
+  "formatDetails": ["PDF：全53ページ（表紙・写真51枚・手紙）", "ZIP：JPEG 51枚（1080×1920）"],
+  "imageRole": "official-note-public-header"
+}
