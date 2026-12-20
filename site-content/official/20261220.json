@@ -1,0 +1,119 @@
+{
+  "verifiedOn": "2026-12-20",
+  "works": [
+    {
+      "slug": "ano-hi-no-watashi",
+      "title": "あの日の私",
+      "artist": "妃みちる",
+      "artistSlug": "michiru",
+      "date": "2026-12-17",
+      "videoDate": "2026-12-17",
+      "video": "https://www.youtube.com/watch?v=tGVRxLn_98Y",
+      "seconds": 313,
+      "artwork": "https://i.ytimg.com/vi/tGVRxLn_98Y/hqdefault.jpg",
+      "artworkSource": "https://www.youtube.com/watch?v=tGVRxLn_98Y",
+      "description": "妃みちる「あの日の私」。2026年12月17日公式音源公開、12月28日配信予定。",
+      "plan": {
+        "slug": "ano-hi-no-watashi",
+        "title": "あの日の私",
+        "artist": "妃みちる",
+        "artistSlug": "michiru",
+        "kind": "シングル配信",
+        "releaseDate": "2026-12-28",
+        "status": "scheduled",
+        "url": "https://linkco.re/fUHS52C2?lang=ja"
+      }
+    },
+    {
+      "slug": "merry-merry-good-job",
+      "title": "Merry Merry good job",
+      "artist": "妃みちる",
+      "artistSlug": "michiru",
+      "date": "2026-12-16",
+      "videoDate": "2026-12-09",
+      "video": "https://www.youtube.com/watch?v=1hVfJHymGKI",
+      "seconds": 266,
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/b5/82/7eb58253-868c-61cc-b290-b6a92a3f0718/4550797394975_cover.png/316x316bb.webp",
+      "artworkSource": "https://music.apple.com/jp/album/merry-merry-good-job-single/6843972706",
+      "formalJacket": true,
+      "description": "妃みちる『Merry Merry good job』。2026年12月16日配信開始。",
+      "stream": {
+        "url": "https://linkco.re/t7G2H7he?lang=ja",
+        "spotify": "https://open.spotify.com/album/6FVJI5oyAFaKay4BGwBbGF",
+        "apple": "https://music.apple.com/jp/album/merry-merry-good-job-single/6843972706"
+      }
+    },
+    {
+      "slug": "ossanta-claus",
+      "title": "おっさんたクロース",
+      "artist": "鉄髭 - TETSUHIGE -",
+      "artistSlug": "tetsuhige",
+      "date": "2026-12-15",
+      "videoDate": "2026-12-15",
+      "video": "https://www.youtube.com/watch?v=dGKmYDFVOtc",
+      "seconds": 335,
+      "shorts": "https://www.youtube.com/shorts/GRloUBxGyGw",
+      "artwork": "https://i.ytimg.com/vi/dGKmYDFVOtc/hqdefault.jpg",
+      "artworkSource": "https://www.youtube.com/watch?v=dGKmYDFVOtc",
+      "description": "鉄髭のクリスマスソング『おっさんたクロース』。2026年12月15日公式音源公開。"
+    }
+  ],
+  "videos": [
+    {
+      "slug": "ano-hi-no-watashi",
+      "title": "あの日の私",
+      "artist": "妃みちる",
+      "artistSlug": "michiru",
+      "kind": "公式音源",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.youtube.com/watch?v=tGVRxLn_98Y",
+      "videoId": "tGVRxLn_98Y",
+      "seconds": 313
+    },
+    {
+      "slug": "ossanta-claus",
+      "title": "おっさんたクロース",
+      "artist": "鉄髭 - TETSUHIGE -",
+      "artistSlug": "tetsuhige",
+      "kind": "公式音源",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.youtube.com/watch?v=dGKmYDFVOtc",
+      "videoId": "dGKmYDFVOtc",
+      "seconds": 335
+    }
+  ],
+  "streams": [
+    {
+      "slug": "merry-merry-good-job",
+      "title": "Merry Merry good job",
+      "artist": "妃みちる",
+      "artistSlug": "michiru",
+      "kind": "シングル配信",
+      "date": "2026-12-16",
+      "status": "published",
+      "url": "https://linkco.re/t7G2H7he?lang=ja",
+      "spotify": "https://open.spotify.com/album/6FVJI5oyAFaKay4BGwBbGF",
+      "apple": "https://music.apple.com/jp/album/merry-merry-good-job-single/6843972706"
+    }
+  ],
+  "scheduled": [
+    {
+      "slug": "ano-hi-no-watashi",
+      "title": "あの日の私",
+      "artist": "妃みちる",
+      "artistSlug": "michiru",
+      "kind": "シングル配信",
+      "releaseDate": "2026-12-28",
+      "status": "scheduled",
+      "url": "https://linkco.re/fUHS52C2?lang=ja"
+    }
+  ],
+  "news": {
+    "title": "鉄髭・妃みちる、12月の新着作品と配信予定",
+    "paragraphs": [
+      "鉄髭『おっさんたクロース』と妃みちる『あの日の私』の公式音源が公開されました。",
+      "妃みちる『Merry Merry good job』は12月16日配信開始。",
+      "12月21日は榎本魅愛『perfume』、12月28日は妃みちる『あの日の私』の配信を予定しています。"
+    ]
+  }
+}
